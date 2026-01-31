@@ -1,0 +1,47 @@
+# Contexto del Proyecto: Diagram2TF (Hackathon MVP)
+
+## 1. Visión General
+Estamos construyendo una aplicación web que permite a los usuarios diseñar infraestructura de nube mediante diagramas visuales y exportarlos automáticamente a archivos de configuración de Terraform (.tf). 
+
+**Tu objetivo actual:** Implementar el sistema de autenticación y el modelado de datos base.
+
+## 2. Stack Tecnológico (Backend)
+- **Framework:** FastAPI (Python 3.10+)
+- **Base de Datos:** PostgreSQL con soporte para JSONB.
+- **ORM:** SQLModel (combina SQLAlchemy y Pydantic).
+- **Autenticación:** JWT (JSON Web Tokens) usando OAuth2 Password Bearer.
+- **Seguridad:** Passlib (bcrypt) para hashing de contraseñas y Python-Jose para tokens.
+
+## 3. Modelo de Datos Requerido
+Necesitamos tres entidades principales interconectadas:
+1. **User:** (id, email, hashed_password, full_name, is_active).
+2. **Project:** (id, user_id, name, description, created_at). Un usuario tiene muchos proyectos.
+3. **Diagram:** (id, project_id, content, updated_at). El campo `content` debe ser tipo JSONB para almacenar la estructura del diagrama del frontend.
+
+## 4. Estructura de Carpetas Sugerida
+Sigue esta estructura modular para FastAPI:
+/app
+  /api
+    /v1
+      /endpoints (auth.py, users.py, projects.py)
+  /core
+    (config.py, security.py)
+  /models
+    (user.py, project.py, diagram.py)
+  /schemas
+    (pydantic models para request/response)
+  /db
+    (session.py, base.py)
+  main.py
+
+## 5. Instrucciones Específicas para el Coding
+- **Auth:** Implementa el flujo de login que devuelva un `access_token`. Crea un decorador o dependencia `get_current_user` para proteger rutas.
+- **JSONB:** Asegúrate de que el modelo de `Diagram` use correctamente el tipo `JSONB` de PostgreSQL a través de SQLModel/SQLAlchemy.
+- **Estilo:** Usa Type Hints en todo el código. Prefiere respuestas estructuradas usando Pydantic Schemas.
+- **CORS:** Configura los middlewares para permitir peticiones desde `http://localhost:3000` (o el puerto del frontend).
+
+## 6. Tareas Inmediatas
+1. Configurar la conexión a la base de datos con SQLModel.
+2. Crear los modelos de tabla (`User`, `Project`, `Diagram`).
+3. Implementar las utilidades de seguridad (hash de password y creación de JWT).
+4. Crear el endpoint de `/auth/register` y `/auth/login`.

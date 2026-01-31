@@ -1,0 +1,8 @@
+.env
+.venv
+__pycache__/
+*.pyc
+.DS_Store
+
+# Docker volumes (si algún día se mapean a directorio)
+pgdata/
