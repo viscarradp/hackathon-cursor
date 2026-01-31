@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  background: #0f1419;
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+.react-flow__node {
+  cursor: grab;
+}
+
+.react-flow__node:active {
+  cursor: grabbing;
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  background: #ff9900;
+  border: 2px solid #0f1419;
+}
+
+.react-flow__handle:hover {
+  background: #ffb84d;
+}
+
+.react-flow__edge-path {
+  stroke: #4a5568;
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #ff9900;
+}
+
+.react-flow__background {
+  background-color: #0f1419 !important;
+}
+
+.react-flow__minimap {
+  background-color: #1a2332 !important;
+  border-radius: 8px;
+}
+
+.react-flow__controls {
+  box-shadow: none !important;
+}
+
+.react-flow__controls-button {
+  background: #1a2332 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #2d3748 !important;
+  fill: #e2e8f0 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #2d3748 !important;
+}
